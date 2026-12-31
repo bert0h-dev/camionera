@@ -75,7 +75,7 @@ function Diff({ entry }: { entry: AuditLogEntry }) {
       ) : (
         <div className='overflow-hidden rounded-xl border border-border'>
           <table className='w-full table-fixed text-sm'>
-            <thead className='bg-surface-muted text-xs tracking-wide text-fg-muted uppercase'>
+            <thead className='bg-surface-muted text-xs text-fg-muted'>
               <tr>
                 <th className='w-1/4 px-3 py-2 text-left font-semibold'>
                   Campo

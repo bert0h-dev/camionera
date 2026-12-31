@@ -14,8 +14,8 @@ export function LiveClock() {
 
   return (
     <div className="rounded-xl bg-black/25 px-4 py-2.5 text-right ring-1 ring-white/10">
-      <div className="font-data text-3xl leading-none font-bold text-amber-400">{TIME.format(now)}</div>
-      <div className="mt-1 text-[11px] tracking-wider text-indigo-300 uppercase">Hora de la central</div>
+      <div className="font-data text-3xl leading-none font-semibold text-amber-400">{TIME.format(now)}</div>
+      <div className="mt-1 text-[11px] text-indigo-300">Hora de la central</div>
     </div>
   )
 }

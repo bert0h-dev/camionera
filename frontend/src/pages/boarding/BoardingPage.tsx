@@ -236,7 +236,7 @@ function BoardingPage() {
                     {flash.r.verifyId ? 'Abordó · verifica credencial' : 'Abordó'}
                   </div>
                   <div className="mt-2 flex items-end gap-4">
-                    <span className="font-data text-5xl font-bold">{flash.r.seatNumber}</span>
+                    <span className="font-data text-5xl font-semibold">{flash.r.seatNumber}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-lg font-semibold">{flash.r.passengerName}</span>
                       <span className="block text-sm opacity-90">
@@ -289,7 +289,7 @@ function BoardingPage() {
                       <li key={p.id} className="flex items-center gap-3 px-4 py-2.5">
                         <span
                           className={cn(
-                            'flex size-10 shrink-0 items-center justify-center rounded-md font-data text-lg font-bold',
+                            'flex size-10 shrink-0 items-center justify-center rounded-md font-data text-lg font-semibold',
                             p.status === 'checked_in'
                               ? 'bg-emerald-600 text-white'
                               : p.status === 'no_show'

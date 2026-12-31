@@ -23,23 +23,24 @@ export function Sidebar({ collapsed, onToggleCollapsed, onNavigate }: SidebarPro
     paths.some((o) => o.startsWith(`${to}/`) && (pathname === o || pathname.startsWith(`${o}/`)))
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-indigo-950 to-[#13123a] text-indigo-100">
+    <div className="flex h-full flex-col bg-band text-indigo-100">
       <div
         className={cn('flex h-16 shrink-0 items-center border-b border-white/5', collapsed ? 'justify-center' : 'px-5')}
       >
         <Logo collapsed={collapsed} />
       </div>
 
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5" aria-label="Principal">
+      <nav
+        className="flex-1 space-y-6 overflow-y-auto px-3 py-5 [scrollbar-color:rgb(255_255_255/0.2)_transparent] [scrollbar-width:thin]"
+        aria-label="Principal"
+      >
         {groups.map((g, gi) => (
           <div key={g.label ?? gi}>
             {g.label &&
               (collapsed ? (
                 <div className="mx-auto mb-2 h-px w-6 bg-white/10" />
               ) : (
-                <div className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-indigo-300/60 uppercase">
-                  {g.label}
-                </div>
+                <div className="mb-2 px-3 text-xs font-medium text-indigo-300/80">{g.label}</div>
               ))}
             <ul className="space-y-1">
               {g.items.map((item) => (

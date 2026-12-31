@@ -164,7 +164,7 @@ export function ParametersTab({ settings }: { settings: SettingItem[] }) {
             const modified = m.groups.reduce((n, g) => n + g.items.filter(isModified).length, 0)
             return (
               <li key={m.key} className="contents lg:block">
-                <p className="hidden items-center justify-between px-2 text-xs font-semibold tracking-wide text-fg-subtle uppercase lg:flex">
+                <p className="hidden items-center justify-between px-2 text-xs font-semibold text-fg-subtle lg:flex">
                   {m.title}
                   {modified > 0 && (
                     <span className="font-data text-[0.7rem] font-medium normal-case" title="Parámetros modificados">
@@ -255,7 +255,7 @@ export function ParametersTab({ settings }: { settings: SettingItem[] }) {
 
           return (
             <div key={m.key} className="space-y-4">
-              <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">{m.title}</h2>
+              <h2 className="text-sm font-semibold text-fg">{m.title}</h2>
               {cards}
               {m.key === 'tickets' && (!q || normalize(PASSENGER_TYPES_TERMS).includes(q)) && (
                 <section id="param-passenger-types" className="scroll-mt-4">

@@ -126,17 +126,17 @@ export function CashCloseModal({
         <div className="grid gap-3 rounded-xl bg-band p-4 text-white sm:grid-cols-3">
           <div>
             <div className="text-xs text-indigo-200">Esperado</div>
-            <div className="font-data text-2xl font-bold">{formatMoney(expected)}</div>
+            <div className="font-data text-2xl font-semibold">{formatMoney(expected)}</div>
           </div>
           <div>
             <div className="text-xs text-indigo-200">Contado</div>
-            <div className="font-data text-2xl font-bold">{formatMoney(counted)}</div>
+            <div className="font-data text-2xl font-semibold">{formatMoney(counted)}</div>
           </div>
           <div>
             <div className="text-xs text-indigo-200">
               {diff === 0 ? 'Diferencia' : diff < 0 ? 'Faltante' : 'Sobrante'}
             </div>
-            <div className={cn('font-data text-3xl font-bold', diff === 0 ? 'text-emerald-300' : 'text-amber-400')}>
+            <div className={cn('font-data text-3xl font-semibold', diff === 0 ? 'text-emerald-300' : 'text-amber-400')}>
               {diff === 0 ? 'Cuadra' : formatMoney(Math.abs(diff))}
             </div>
           </div>

@@ -184,7 +184,7 @@ function SchedulesPage() {
           <table className="w-full min-w-[960px] table-fixed text-sm">
             <thead className="border-b border-border bg-surface-muted">
               <tr>
-                <th className="sticky left-0 z-10 w-56 bg-surface-muted px-4 py-3 text-left text-xs font-semibold tracking-wide text-fg-muted uppercase">
+                <th className="sticky left-0 z-10 w-56 bg-surface-muted px-4 py-3 text-left text-xs font-semibold text-fg-muted">
                   Empleado
                 </th>
                 {days.map((d) => {
@@ -192,12 +192,7 @@ function SchedulesPage() {
                   const isToday = d === today
                   return (
                     <th key={d} className="px-2 py-2 text-center">
-                      <div
-                        className={cn(
-                          'text-xs font-semibold uppercase',
-                          isToday ? 'text-primary-soft-fg' : 'text-fg-muted',
-                        )}
-                      >
+                      <div className={cn('text-xs font-semibold', isToday ? 'text-primary-soft-fg' : 'text-fg-muted')}>
                         {weekday}
                       </div>
                       <div
@@ -211,9 +206,7 @@ function SchedulesPage() {
                     </th>
                   )
                 })}
-                <th className="w-24 px-4 py-3 text-right text-xs font-semibold tracking-wide text-fg-muted uppercase">
-                  Horas
-                </th>
+                <th className="w-24 px-4 py-3 text-right text-xs font-semibold text-fg-muted">Horas</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

@@ -20,7 +20,7 @@
   --border-strong: #cbd5e1;
   --fg: #0f172a;
   --fg-muted: #475569;
-  --fg-subtle: #94a3b8;
+  --fg-subtle: #5f6e85;
 
   --primary: #4f46e5;
   --primary-hover: #4338ca;
@@ -33,6 +33,8 @@
   --accent: #f59e0b;
   --accent-soft: #fffbeb;
   --accent-soft-fg: #b45309;
+
+  --band: #1e1b4b;
 
   --overlay: rgb(15 23 42 / 0.45);
   --shadow-color: 15 23 42;
@@ -48,7 +50,7 @@
   --border-strong: #2d3a52;
   --fg: #e5e9f2;
   --fg-muted: #9aa6bd;
-  --fg-subtle: #64708a;
+  --fg-subtle: #7f8ba5;
 
   --primary: #6366f1;
   --primary-hover: #818cf8;
@@ -61,6 +63,8 @@
   --accent: #fbbf24;
   --accent-soft: rgb(251 191 36 / 0.14);
   --accent-soft-fg: #fcd34d;
+
+  --band: #17153d;
 
   --overlay: rgb(2 6 23 / 0.7);
   --shadow-color: 0 0 0;
@@ -138,12 +142,9 @@
   }
 }
 
-/* Banda de encabezado (topbar + hero): igual en ambos temas, más profunda en oscuro */
+/* Índigo de la marca (menú, topbar y banda): sólido, más profundo en oscuro */
 @utility bg-band {
-  background-image: linear-gradient(90deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
-  .dark & {
-    background-image: linear-gradient(90deg, #0b0a2a 0%, #1e1b4b 60%, #312e81 100%);
-  }
+  background-color: var(--band);
 }
 
 /* Datos operativos (horas, cifras, números de empleado): mono con dígitos tabulares */

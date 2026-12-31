@@ -44,7 +44,7 @@ function DepartureRow({ r, onPick }: { r: SellableDeparture; onPick: () => void 
     <Card>
       <CardBody className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="min-w-20">
-          <div className="font-data text-2xl font-bold">{r.board.localTime}</div>
+          <div className="font-data text-2xl font-semibold">{r.board.localTime}</div>
           <div className="text-xs text-fg-muted">
             {r.board.code} · {r.board.cityName}
           </div>
@@ -59,7 +59,7 @@ function DepartureRow({ r, onPick }: { r: SellableDeparture; onPick: () => void 
           <span>{r.intermediateStops ? `${r.intermediateStops} parada(s)` : 'Directo'}</span>
         </div>
         <div className="min-w-20">
-          <div className="font-data text-2xl font-bold">
+          <div className="font-data text-2xl font-semibold">
             {r.alight.localTime}
             {r.alight.dayOffset > 0 && <span className="text-sm text-fg-muted"> +{r.alight.dayOffset}</span>}
           </div>
@@ -68,7 +68,7 @@ function DepartureRow({ r, onPick }: { r: SellableDeparture; onPick: () => void 
           </div>
         </div>
         <div className="min-w-28 text-right">
-          <div className="font-data text-xl font-bold text-primary">{formatMoney(r.price)}</div>
+          <div className="font-data text-xl font-semibold text-primary">{formatMoney(r.price)}</div>
           <div className="text-xs text-fg-muted">
             Ruta {r.routeCode}
             {r.extra && (
@@ -138,7 +138,7 @@ function HoldPanel({ order, onDone }: { order: Order; onDone: () => void }) {
         actions={
           <span
             className={cn(
-              'flex items-center gap-1.5 font-data text-lg font-bold',
+              'flex items-center gap-1.5 font-data text-lg font-semibold',
               left < 60 ? 'text-red-600 dark:text-red-400' : 'text-fg',
             )}
           >
@@ -157,7 +157,7 @@ function HoldPanel({ order, onDone }: { order: Order; onDone: () => void }) {
             <ul className="divide-y divide-border">
               {order.tickets.map((t) => (
                 <li key={t.id} className="flex items-center gap-3 py-2 text-sm">
-                  <span className="flex size-9 items-center justify-center rounded-md bg-primary-soft font-data font-bold text-primary-soft-fg">
+                  <span className="flex size-9 items-center justify-center rounded-md bg-primary-soft font-data font-semibold text-primary-soft-fg">
                     {t.seatNumber}
                   </span>
                   <span className="flex-1">
@@ -186,7 +186,7 @@ function HoldPanel({ order, onDone }: { order: Order; onDone: () => void }) {
                 <dt>IVA incluido</dt>
                 <dd className="font-data">{formatMoney(order.vat)}</dd>
               </div>
-              <div className="flex justify-between text-base font-bold">
+              <div className="flex justify-between text-base font-semibold">
                 <dt>Total</dt>
                 <dd className="font-data text-primary">{formatMoney(order.total)}</dd>
               </div>
@@ -358,9 +358,7 @@ function TicketOfficePage() {
             : 'Venta en mostrador: busca la salida, elige asientos en el mapa y apártalos mientras cobras'
         }
         refreshing={(map.isFetching && !map.isLoading) || (departures.isFetching && !departures.isLoading)}
-        actions={
-          <span className="font-data text-base font-bold tracking-wide text-amber-400 uppercase">{stepLabel}</span>
-        }
+        actions={<span className="font-data text-base font-semibold text-amber-400">{stepLabel}</span>}
         stats={
           m && (
             <>
@@ -546,7 +544,7 @@ function TicketOfficePage() {
                         <span className="text-sm text-fg-muted">
                           {selected.length ? `Asientos ${selected.join(', ')}` : 'Elige asientos en el mapa'}
                         </span>
-                        <span className="font-data text-lg font-bold text-primary">
+                        <span className="font-data text-lg font-semibold text-primary">
                           {formatMoney(m.price.price * selected.length)}
                         </span>
                       </div>

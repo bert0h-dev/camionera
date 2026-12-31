@@ -57,7 +57,7 @@ function TripItinerary({ result }: { result: DepartureResult }) {
             <span className="w-12 font-data font-semibold">
               {localTime(start + p.minutes * 60_000, p.t.city.timezone)}
             </span>
-            <span className={cn('font-data', end && 'font-bold')}>{p.t.code}</span>
+            <span className={cn('font-data', end && 'font-semibold')}>{p.t.code}</span>
             <span className="truncate">
               {p.t.city.name} · {p.t.name}
             </span>
@@ -82,7 +82,7 @@ function ResultCard({ r }: { r: DepartureResult }) {
       <button type="button" onClick={() => setOpen(!open)} className="w-full text-left" aria-expanded={open}>
         <CardBody className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="min-w-24">
-            <div className="font-data text-2xl font-bold">{r.board.localTime}</div>
+            <div className="font-data text-2xl font-semibold">{r.board.localTime}</div>
             <div className="text-xs text-fg-muted">
               {r.board.code} · {r.board.cityName}
             </div>
@@ -96,7 +96,7 @@ function ResultCard({ r }: { r: DepartureResult }) {
             <span>{r.intermediateStops ? `${r.intermediateStops} parada(s) intermedia(s)` : 'Directo'}</span>
           </div>
           <div className="min-w-24">
-            <div className="font-data text-2xl font-bold">
+            <div className="font-data text-2xl font-semibold">
               {r.alight.localTime}
               {r.alight.dayOffset > 0 && <span className="text-sm text-fg-muted"> +{r.alight.dayOffset}</span>}
             </div>
@@ -105,7 +105,7 @@ function ResultCard({ r }: { r: DepartureResult }) {
             </div>
           </div>
           <div className="ml-auto text-right">
-            <div className="font-data text-2xl font-bold text-primary">{formatMoney(r.price)}</div>
+            <div className="font-data text-2xl font-semibold text-primary">{formatMoney(r.price)}</div>
             {r.season && r.season.priceModifierPercent !== 0 ? (
               <div className="text-xs text-fg-muted">
                 <span className="line-through">{formatMoney(r.basePrice)}</span> · {r.season.name}{' '}

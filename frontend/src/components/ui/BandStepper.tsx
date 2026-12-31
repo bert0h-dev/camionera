@@ -29,9 +29,7 @@ export function BandStepper({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="glass" size="icon" icon={ChevronLeft} onClick={onPrev} aria-label={prevLabel} />
-      <span className="font-data min-w-44 px-1 text-center text-base font-bold tracking-wide text-amber-400 uppercase">
-        {label}
-      </span>
+      <span className="font-data min-w-44 px-1 text-center text-base font-semibold text-amber-400">{label}</span>
       <Button
         variant="glass"
         size="icon"

@@ -22,7 +22,7 @@ export function EntryBoard({ entries, limit = 7 }: { entries: BoardEntry[]; limi
   const rows = entries.slice(0, limit)
   return (
     <div className="font-data overflow-hidden rounded-xl bg-[#0b0a2a] text-[13px] text-indigo-100 ring-1 ring-black/10">
-      <div className="grid grid-cols-[4.5rem_1fr_8rem_8.5rem] gap-3 bg-[#13123a] px-4 py-2.5 text-[11px] tracking-widest text-indigo-400 uppercase">
+      <div className="grid grid-cols-[4.5rem_1fr_8rem_8.5rem] gap-3 bg-[#13123a] px-4 py-2.5 text-[11px] text-indigo-300">
         <span>Hora</span>
         <span>Empleado</span>
         <span className="hidden sm:block">Puesto</span>
@@ -42,7 +42,7 @@ export function EntryBoard({ entries, limit = 7 }: { entries: BoardEntry[]; limi
                 e.state === 'missing' && 'bg-red-500/10',
               )}
             >
-              <span className="font-bold text-amber-400">{formatTime(e.startAt)}</span>
+              <span className="font-semibold text-amber-400">{formatTime(e.startAt)}</span>
               <span className="truncate">{boardName(e.staff)}</span>
               <span className="hidden truncate text-indigo-300 sm:block">
                 {STAFF_ROLE_LABELS[e.staff.role].toUpperCase()}

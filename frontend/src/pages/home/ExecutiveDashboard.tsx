@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { FileDown } from 'lucide-react'
 import { api, apiErrorMessage } from '../../lib/api'
 import { cn } from '../../lib/cn'
-import { formatMoney } from '../../lib/format'
+import { formatDate, formatMoney } from '../../lib/format'
 import { Alert } from '../../components/ui/Alert'
 import { Button } from '../../components/ui/Button'
 import { Card, CardBody, CardHeader } from '../../components/ui/Card'
@@ -153,7 +153,8 @@ export function ExecutiveDashboard() {
       ) : (
         <>
           <p className="text-xs text-fg-muted">
-            Del {data.range.from} al {data.range.to}, comparado con el {data.previous.from} al {data.previous.to}.
+            Del {formatDate(data.range.from)} al {formatDate(data.range.to)}, comparado con el{' '}
+            {formatDate(data.previous.from)} al {formatDate(data.previous.to)}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Kpi

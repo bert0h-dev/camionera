@@ -182,7 +182,7 @@ function PayrollPeriodPage() {
       header: 'Neto',
       className: 'text-right',
       cell: (e) => (
-        <span className="font-data font-bold text-fg">
+        <span className="font-data font-semibold text-fg">
           {formatMoney(e.netPay)}
           {e.adjustments.length > 0 && (
             <span className="ml-1 align-super text-[10px] font-semibold text-primary-soft-fg" title="Con ajustes">
@@ -213,7 +213,7 @@ function PayrollPeriodPage() {
           </>
         }
         meta={
-          <span className="font-data text-base font-bold tracking-wide text-amber-400">
+          <span className="font-data text-base font-semibold text-amber-400">
             {formatDate(p.periodStart)} – {formatDate(p.periodEnd)}
           </span>
         }
@@ -346,7 +346,7 @@ function PayrollPeriodPage() {
             </span>
             <span className="flex items-baseline gap-3">
               <span className="text-sm text-indigo-200">Neto del periodo</span>
-              <span className="font-data text-2xl font-bold text-amber-400">{formatMoney(p.totals.net)}</span>
+              <span className="font-data text-2xl font-semibold text-amber-400">{formatMoney(p.totals.net)}</span>
             </span>
           </div>
         </>

@@ -116,16 +116,16 @@ function EvaluationView({ evaluation: ev }: { evaluation: EvaluationDetail }) {
         }
         description={`${STAFF_ROLE_LABELS[ev.staff.role]} · Evaluador: ${ev.evaluator.fullName}`}
         meta={
-          <span className="font-data text-base font-bold tracking-wide text-amber-400">
+          <span className="font-data text-base font-semibold text-amber-400">
             PERIODO {formatDate(ev.periodStart)} – {formatDate(ev.periodEnd)}
           </span>
         }
         aside={
           <div className="rounded-xl bg-black/25 px-5 py-2.5 text-right ring-1 ring-white/10">
-            <div className="font-data text-3xl leading-none font-bold text-amber-400">
+            <div className="font-data text-3xl leading-none font-semibold text-amber-400">
               {(editable ? live : ev.overallScore) == null ? '—' : Number(editable ? live : ev.overallScore).toFixed(2)}
             </div>
-            <div className="mt-1 text-[11px] tracking-wider text-indigo-300 uppercase">
+            <div className="mt-1 text-[11px] text-indigo-300">
               Promedio {editable && pending > 0 ? `· faltan ${pending}` : 'de 5'}
             </div>
           </div>

@@ -115,16 +115,16 @@ export function StaffReportTab({ query }: { query: ReturnType<typeof useStaffRep
         cuenta los días justificados y el medio día vale la mitad.
       </Alert>
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Conductores</h2>
+        <h2 className="text-sm font-semibold text-fg">Conductores</h2>
         <Table columns={driverCols} rows={data.drivers} rowKey={(d) => d.staffId} />
       </div>
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Vendedores</h2>
+        <h2 className="text-sm font-semibold text-fg">Vendedores</h2>
         <Table columns={sellerCols} rows={data.sellers} rowKey={(s) => s.userId} />
       </div>
       {data.collectors.length > 0 && (
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Cobradores</h2>
+          <h2 className="text-sm font-semibold text-fg">Cobradores</h2>
           <Table
             columns={[
               { header: 'Cobrador', cell: (c) => <span className="font-medium">{c.name}</span> },
@@ -137,7 +137,7 @@ export function StaffReportTab({ query }: { query: ReturnType<typeof useStaffRep
         </div>
       )}
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Asistencia</h2>
+        <h2 className="text-sm font-semibold text-fg">Asistencia</h2>
         <Table
           columns={attendanceCols}
           rows={data.attendance}

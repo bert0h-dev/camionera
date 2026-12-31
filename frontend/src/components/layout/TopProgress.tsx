@@ -29,7 +29,7 @@ export function TopProgress() {
         visible && busy ? 'opacity-100' : 'opacity-0',
       )}
     >
-      <div className="animate-progress h-full w-1/3 rounded-full bg-amber-400 shadow-[0_0_8px_rgb(251_191_36/0.8)]" />
+      <div className="animate-progress h-full w-1/3 rounded-full bg-amber-400" />
     </div>
   )
 }

@@ -169,7 +169,7 @@ export function FleetReportTab({ query }: { query: ReturnType<typeof useFleetRep
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por unidad</h2>
+        <h2 className="text-sm font-semibold text-fg">Por unidad</h2>
         <Table columns={cols} rows={data.byBus} rowKey={(b) => b.busId} />
         {data.idle.length > 0 && (
           <p className="text-xs text-fg-muted">

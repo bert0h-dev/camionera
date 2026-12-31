@@ -56,17 +56,17 @@ export function StaffPayrollTab({ staffId, editable }: { staffId: string; editab
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
             <div className="text-xs text-fg-muted">{PAYMENT_TYPE_LABELS[current.paymentType]}</div>
-            <div className="font-data mt-1 text-2xl font-bold text-fg">{formatMoney(current.baseSalary)}</div>
+            <div className="font-data mt-1 text-2xl font-semibold text-fg">{formatMoney(current.baseSalary)}</div>
             <div className="text-xs text-fg-muted">vigente desde {formatDate(current.effectiveFrom)}</div>
           </div>
           <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
             <div className="text-xs text-fg-muted">Salario diario para la prenómina</div>
-            <div className="font-data mt-1 text-2xl font-bold text-fg">{formatMoney(daily)}</div>
+            <div className="font-data mt-1 text-2xl font-semibold text-fg">{formatMoney(daily)}</div>
             <div className="text-xs text-fg-muted">hora normal: {formatMoney((daily ?? 0) / 8)}</div>
           </div>
           <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
             <div className="text-xs text-fg-muted">Periodicidad de pago</div>
-            <div className="font-data mt-1 text-2xl font-bold text-fg">
+            <div className="font-data mt-1 text-2xl font-semibold text-fg">
               {PAYMENT_FREQUENCY_LABELS[current.paymentFrequency]}
             </div>
             <div className="text-xs text-fg-muted">

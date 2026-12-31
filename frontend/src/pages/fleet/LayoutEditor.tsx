@@ -114,9 +114,7 @@ export function LayoutEditor({
         onMouseLeave={() => setDragging(false)}
         onMouseUp={() => setDragging(false)}
       >
-        <div className="mb-2 text-center text-[10px] font-semibold tracking-widest text-fg-subtle uppercase">
-          Frente
-        </div>
+        <div className="mb-2 text-center text-[10px] font-semibold text-fg-subtle">Frente</div>
         <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${floor.cols}, auto)` }}>
           {Array.from({ length: floor.rows }, (_, r) =>
             Array.from({ length: floor.cols }, (_, c) => (
@@ -171,7 +169,7 @@ export function LayoutEditor({
 
       <div className="space-y-5">
         <div>
-          <div className="mb-2 text-xs font-semibold text-fg-muted uppercase">Herramienta</div>
+          <div className="mb-2 text-xs font-semibold text-fg-muted">Herramienta</div>
           <div className="grid grid-cols-2 gap-1.5">
             {brushes.map((b) => (
               <button
@@ -197,7 +195,7 @@ export function LayoutEditor({
 
         {brush === 'seat' && (
           <div>
-            <div className="mb-2 text-xs font-semibold text-fg-muted uppercase">Categoría del asiento</div>
+            <div className="mb-2 text-xs font-semibold text-fg-muted">Categoría del asiento</div>
             <div className="flex flex-wrap gap-1.5">
               {SEAT_CATEGORIES.map((k) => (
                 <button

@@ -88,7 +88,7 @@ export function TeamDashboard({ team }: { team: Team | null | undefined }) {
                   a.tone,
                 )}
               >
-                <span className="font-data w-8 text-xl font-bold">{a.count}</span>
+                <span className="font-data w-8 text-xl font-semibold">{a.count}</span>
                 <span className="flex-1">{a.text}</span>
                 <a.icon className="size-4 shrink-0 opacity-70" />
               </Link>

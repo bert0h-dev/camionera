@@ -420,7 +420,7 @@ export function RouteStopsTab({ route, schedules }: { route: RouteDetail; schedu
                   {!last && <span className="absolute top-6 left-[11px] h-full w-0.5 bg-border" aria-hidden />}
                   <span
                     className={cn(
-                      'relative z-10 mt-1 grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-bold',
+                      'relative z-10 mt-1 grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold',
                       end ? 'bg-primary text-primary-fg' : 'bg-primary-soft text-primary-soft-fg ring-2 ring-surface',
                     )}
                   >

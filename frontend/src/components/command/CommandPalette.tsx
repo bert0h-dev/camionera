@@ -482,9 +482,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           ) : (
             sections.map((s) => (
               <div key={s.name} className="mb-1">
-                <div className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wider text-fg-subtle uppercase">
-                  {s.name}
-                </div>
+                <div className="px-3 pt-2 pb-1 text-[11px] font-semibold text-fg-subtle">{s.name}</div>
                 {s.items.map(({ c, index }) => (
                   <button
                     key={c.id}

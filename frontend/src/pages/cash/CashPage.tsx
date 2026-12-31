@@ -433,7 +433,7 @@ function CashPage() {
             </Card>
           )}
           <div className="space-y-2">
-            <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Mis cortes</h2>
+            <h2 className="text-sm font-semibold text-fg">Mis cortes</h2>
             <CashList userId={user?.id} onOpen={(id) => setParams({ id })} />
           </div>
         </>

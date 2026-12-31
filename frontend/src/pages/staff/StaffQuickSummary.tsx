@@ -11,7 +11,7 @@ function Tile({ label, value, suffix, tone }: { label: string; value: string; su
   return (
     <div className="rounded-xl border border-border bg-surface p-4 shadow-card">
       <div className="text-xs text-fg-muted">{label}</div>
-      <div className={cn('font-data mt-1 text-2xl font-bold text-fg', tone)}>
+      <div className={cn('font-data mt-1 text-2xl font-semibold text-fg', tone)}>
         {value}
         {suffix && <span className="ml-1 text-sm font-medium text-fg-muted">{suffix}</span>}
       </div>
@@ -114,7 +114,7 @@ export function NextShiftsCard({ staffId }: { staffId: string }) {
                 s.isRestDay ? 'bg-surface-sunken text-fg-muted' : 'bg-primary-soft text-fg',
               )}
             >
-              <span className="font-data w-20 shrink-0 text-xs font-bold text-primary-soft-fg uppercase">
+              <span className="font-data w-20 shrink-0 text-xs font-semibold text-primary-soft-fg">
                 {dayLabel(s.scheduleDate.slice(0, 10))}
               </span>
               {s.isRestDay ? (

@@ -37,7 +37,7 @@ export function PageHeader({
   refreshing,
 }: PageHeaderProps) {
   return (
-    <div className={cn(stats && 'mb-2')}>
+    <div>
       <div
         className={cn(
           'bg-band -mx-4 -mt-4 px-4 pt-4 text-white md:-mx-8 md:-mt-8 md:px-8 md:pt-6',

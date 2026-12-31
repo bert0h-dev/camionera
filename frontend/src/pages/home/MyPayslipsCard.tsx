@@ -36,7 +36,7 @@ export function MyPayslipsCard() {
       <CardBody className="space-y-4">
         <div className="rounded-xl bg-band p-4 text-white">
           <div className="text-xs text-indigo-200">{last.period.name}</div>
-          <div className="font-data mt-1 text-3xl font-bold text-amber-400">{formatMoney(last.netPay)}</div>
+          <div className="font-data mt-1 text-3xl font-semibold text-amber-400">{formatMoney(last.netPay)}</div>
           <div className="mt-1 text-xs text-indigo-200">neto del último periodo</div>
         </div>
         <ul className="divide-y divide-border text-sm">
@@ -81,17 +81,17 @@ function Payslip({ slip: s }: { slip: MyPayslip }) {
       <div className="grid grid-cols-3 gap-3 text-center">
         <div className="rounded-xl bg-surface-sunken p-3">
           <div className="text-xs text-fg-muted">Días pagados</div>
-          <div className="font-data text-lg font-bold text-fg">
+          <div className="font-data text-lg font-semibold text-fg">
             {Number(s.payableDays)}/{s.periodDays}
           </div>
         </div>
         <div className="rounded-xl bg-surface-sunken p-3">
           <div className="text-xs text-fg-muted">Faltas</div>
-          <div className="font-data text-lg font-bold text-fg">{s.absences + s.lateAbsences}</div>
+          <div className="font-data text-lg font-semibold text-fg">{s.absences + s.lateAbsences}</div>
         </div>
         <div className="rounded-xl bg-surface-sunken p-3">
           <div className="text-xs text-fg-muted">Retardos</div>
-          <div className="font-data text-lg font-bold text-fg">{s.lates}</div>
+          <div className="font-data text-lg font-semibold text-fg">{s.lates}</div>
         </div>
       </div>
       <div className="divide-y divide-border rounded-xl border border-border px-4 py-2">

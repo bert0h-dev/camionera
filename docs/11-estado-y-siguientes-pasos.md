@@ -40,6 +40,7 @@
   - 7.4 Flota y personal (km, rendimiento, costo por km, puntualidad, vendedores, asistencia) ✅
   - 7.5 Tablero ejecutivo en Inicio (cifras clave contra el periodo anterior y focos rojos) ✅ en la rama `feat/m7-tablero`.
 - **Andenes** (doc 19): ✅ en la rama `feat/andenes`. Andenes por terminal, andén habitual en horarios, andén por recorrido con choques (`trips.platform_boarding_minutes`), tablero de salidas a pantalla completa y Pendientes "Sin andén".
+- **Pulido visual**: en la rama `feat/unslop-pulido`. Login con tablero de salidas de ejemplo, índigo sólido en menú y banda, etiquetas sin mayúsculas espaciadas, más contraste en el texto tenue e Inicio con la fecha como título.
 - **Zona horaria de la central** configurable ✅ fusionada (PR #21): parámetro `company.timezone` en Configuración › Empresa.
 - **README** actualizado al estado actual (módulos 1–4, roles, tablas, variables y scripts).
 - **Inicio reorganizado** (doc 13): ✅ fusionado (PR #11).
@@ -72,6 +73,9 @@
 - **Ramas y PR**: una rama por fase (`feat/...`) y un PR. El usuario fusiona y pide pasar a `main` y borrar la rama.
 - **Commits** con gitmoji en código y en español: `:sparkles: feat: …`.
 - **Diseño**: todo lo nuevo sigue la dirección D (`PageHeader` con banda, `HeroStat`, `font-data`, `FilterBar`, `Alert`, `LoadingBlock`).
+  - Índigo sólido (`bg-band`, variable `--band`), sin degradados ni resplandores.
+  - Etiquetas y encabezados en mayúscula inicial, sin `uppercase` ni `tracking-wide`; peso máximo 600 (`font-semibold`).
+  - `uppercase` solo en campos donde se capturan claves.
 - **Docs en cada PR**: además del doc de la fase y este doc 11, revisar los docs anteriores que el cambio deje obsoletos (reglas, pantallas, parámetros) y corregirlos en el mismo PR.
 - **Modales**: no se cierran con clic en el fondo, para no perder lo capturado; solo con la X, Cancelar o Esc.
 - **Fechas en el frontend**: `formatDate` solo para columnas de fecha (`@db.Date`); para instantes (`Timestamptz`) usar `formatInstantDate` y `formatTime`, que usan la zona de la central.

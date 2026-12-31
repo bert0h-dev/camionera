@@ -64,7 +64,7 @@ export function Table<T>({
                   key={c.header}
                   scope="col"
                   className={cn(
-                    'px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-fg-muted uppercase',
+                    'px-4 py-3 text-left text-xs font-semibold whitespace-nowrap text-fg-muted',
                     c.className,
                   )}
                 >

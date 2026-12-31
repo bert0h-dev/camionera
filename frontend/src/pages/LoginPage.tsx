@@ -41,7 +41,7 @@ function LoginPage() {
   }
 
   return (
-    <AuthShell title="Bienvenido de nuevo" description="Ingresa tus credenciales para continuar.">
+    <AuthShell title="Iniciar sesión" description="Ingresa tu correo y contraseña">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
         {error && <FormError>{error}</FormError>}
         <Input
@@ -64,7 +64,7 @@ function LoginPage() {
           {...register('password')}
         />
         <Button type="submit" loading={isSubmitting} className="h-10 w-full">
-          Iniciar sesión
+          Entrar
         </Button>
       </form>
       <p className="mt-8 text-center text-sm">

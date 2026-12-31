@@ -106,7 +106,9 @@ export function ChangeCheckout({ orderId, onDone }: { orderId: string; onDone: (
           <div className="text-xs text-indigo-200">
             {quote.due > 0 ? 'Cobrar al cliente' : quote.refund > 0 ? 'Devolver al cliente' : 'Sin diferencia'}
           </div>
-          <div className="font-data text-3xl font-bold text-amber-400">{formatMoney(quote.due || quote.refund)}</div>
+          <div className="font-data text-3xl font-semibold text-amber-400">
+            {formatMoney(quote.due || quote.refund)}
+          </div>
         </div>
 
         {quote.due > 0 && (

@@ -215,9 +215,7 @@ export function OccupancyReportTab({ query }: { query: ReturnType<typeof useOccu
       </Card>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">
-          Horarios, del más vacío al más lleno
-        </h2>
+        <h2 className="text-sm font-semibold text-fg">Horarios, del más vacío al más lleno</h2>
         <Table columns={scheduleCols} rows={data.bySchedule} rowKey={(s) => s.scheduleId ?? `extra-${s.routeId}`} />
       </div>
 
@@ -244,7 +242,9 @@ export function OccupancyReportTab({ query }: { query: ReturnType<typeof useOccu
                       <div className={cn('font-data text-xs', l.occupancy >= 55 ? 'text-white' : 'text-fg')}>
                         {l.from} → {l.to}
                       </div>
-                      <div className={cn('font-data text-sm font-bold', l.occupancy >= 55 ? 'text-white' : 'text-fg')}>
+                      <div
+                        className={cn('font-data text-sm font-semibold', l.occupancy >= 55 ? 'text-white' : 'text-fg')}
+                      >
                         {l.occupancy} %
                       </div>
                     </div>
@@ -257,7 +257,7 @@ export function OccupancyReportTab({ query }: { query: ReturnType<typeof useOccu
       )}
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Recorridos</h2>
+        <h2 className="text-sm font-semibold text-fg">Recorridos</h2>
         <Table columns={detailCols} rows={data.detail.slice((page - 1) * PAGE, page * PAGE)} rowKey={(t) => t.tripId} />
         {pages > 1 && <Pagination page={page} totalPages={pages} total={data.detail.length} onChange={setPage} />}
       </div>

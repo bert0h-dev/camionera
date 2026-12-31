@@ -44,7 +44,7 @@ export function SaleDone({ order, onNew, title = 'Venta lista' }: { order: Order
           {order.change != null && order.change > 0 && (
             <div className="rounded-xl bg-band px-5 py-3 text-right text-white">
               <div className="text-xs text-indigo-200">Cambio a entregar</div>
-              <div className="font-data text-3xl font-bold text-amber-400">{formatMoney(order.change)}</div>
+              <div className="font-data text-3xl font-semibold text-amber-400">{formatMoney(order.change)}</div>
             </div>
           )}
         </div>
@@ -52,7 +52,7 @@ export function SaleDone({ order, onNew, title = 'Venta lista' }: { order: Order
         <ul className="divide-y divide-border rounded-xl border border-border">
           {order.tickets.map((t) => (
             <li key={t.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
-              <span className="flex size-9 items-center justify-center rounded-md bg-primary-soft font-data font-bold text-primary-soft-fg">
+              <span className="flex size-9 items-center justify-center rounded-md bg-primary-soft font-data font-semibold text-primary-soft-fg">
                 {t.seatNumber}
               </span>
               <span className="min-w-40 flex-1">

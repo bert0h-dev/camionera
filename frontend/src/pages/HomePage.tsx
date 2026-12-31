@@ -42,23 +42,22 @@ const SECTION_LABELS: Record<Section, { label: string; hint: string }> = {
   myOrders: { label: 'Mis órdenes de trabajo', hint: 'Órdenes de mantenimiento asignadas' },
 }
 
-function greeting() {
-  const h = Number(businessFormat({ hour: 'numeric', hourCycle: 'h23' }).format(new Date()))
-  return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'
+/** "Jueves, 31 de diciembre" */
+const todayLabel = () => {
+  const s = businessFormat({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  return s.charAt(0).toUpperCase() + s.slice(1)
 }
-
-const todayLabel = () => businessFormat({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 
 type Team = NonNullable<DashboardSummary['team']>
 
 /** Mensaje de la banda: lo más urgente del día en una frase. */
 function headline(team: Team | null | undefined, isTeamReader: boolean) {
-  if (!isTeamReader) return 'Este es tu resumen del día.'
+  if (!isTeamReader) return 'Tu resumen del día'
   if (!team) return 'Cargando el estado del personal…'
   const n = team.today.missingCheckIn
-  if (n > 0) return `${n} ${n === 1 ? 'persona no ha' : 'personas no han'} registrado su entrada a tiempo.`
-  if (team.today.scheduled === 0) return 'No hay turnos programados para hoy.'
-  return 'Todo el personal con turno ha registrado su entrada.'
+  if (n > 0) return `${n} ${n === 1 ? 'persona no ha' : 'personas no han'} registrado su entrada a tiempo`
+  if (team.today.scheduled === 0) return 'No hay turnos programados para hoy'
+  return 'Todo el personal con turno ha registrado su entrada'
 }
 
 const readArea = (): Area | null => {
@@ -128,9 +127,6 @@ function HomePage() {
   }
 
   const t = data?.team
-  const firstName = user?.fullName.split(' ')[0]
-  const attended = t?.trend.map((d) => d.present + d.late + d.half_day)
-  const lates = t?.trend.map((d) => d.late)
   const todayTotal = t ? t.today.attendance.present + t.today.attendance.late + t.today.attendance.half_day : 0
   const rate = t?.today.started ? Math.round((todayTotal / t.today.started) * 100) : null
   const urgent = pending.data?.filter((p) => p.severity === 'overdue').length ?? 0
@@ -144,7 +140,6 @@ function HomePage() {
       value={t?.today.onShiftNow ?? 0}
       hint={t && `de ${t.today.scheduled} con turno hoy`}
       badge={<span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">● en vivo</span>}
-      trend={attended}
       to="/turnos"
       loading={isLoading}
     />
@@ -164,7 +159,6 @@ function HomePage() {
               ? 'warning'
               : 'neutral'
       }
-      trend={lates}
       to="/asistencias"
       loading={isLoading}
     />
@@ -232,12 +226,8 @@ function HomePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`${greeting()}, ${firstName}`}
-        description={
-          <>
-            <span className="first-letter:uppercase">{todayLabel()}</span> · {headline(t, isTeamReader)}
-          </>
-        }
+        title={todayLabel()}
+        description={headline(t, isTeamReader)}
         aside={<LiveClock />}
         actions={
           available.length > 1 && (
@@ -254,7 +244,7 @@ function HomePage() {
 
       {show('me') && data?.me && (
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-muted uppercase">Mi información</h2>
+          <h2 className="text-sm font-semibold text-fg">Mi información</h2>
           <div className="grid gap-6 lg:grid-cols-2">
             <MyShiftCard />
             <MyMonthCard me={data.me} />

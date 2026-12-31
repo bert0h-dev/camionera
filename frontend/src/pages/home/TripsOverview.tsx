@@ -133,13 +133,13 @@ export function TripsOverview() {
             <>
               {onRoad.length > 0 && (
                 <div>
-                  <div className="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">En operación</div>
+                  <div className="mb-1 text-xs font-medium text-fg-muted">En operación</div>
                   <ul>{onRoad.map(row)}</ul>
                 </div>
               )}
               {next.length > 0 && (
                 <div>
-                  <div className="mb-1 text-xs font-medium tracking-wide text-fg-muted uppercase">Próximas salidas</div>
+                  <div className="mb-1 text-xs font-medium text-fg-muted">Próximas salidas</div>
                   <ul>{next.map(row)}</ul>
                 </div>
               )}

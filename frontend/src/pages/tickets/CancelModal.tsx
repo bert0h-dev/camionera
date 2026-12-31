@@ -90,7 +90,7 @@ export function CancelModal({
           <ul className="divide-y divide-border rounded-xl border border-border text-sm">
             {q.quotes.map((t) => (
               <li key={t.ticketId} className="flex flex-wrap items-center gap-3 px-3 py-2">
-                <span className="flex size-8 items-center justify-center rounded-md bg-primary-soft font-data font-bold text-primary-soft-fg">
+                <span className="flex size-8 items-center justify-center rounded-md bg-primary-soft font-data font-semibold text-primary-soft-fg">
                   {t.seatNumber}
                 </span>
                 <span className="min-w-40 flex-1">
@@ -138,7 +138,7 @@ export function CancelModal({
 
           <div className="rounded-xl bg-band p-4 text-white">
             <div className="text-xs text-indigo-200">Se devuelve</div>
-            <div className="font-data text-3xl font-bold text-amber-400">{formatMoney(amount)}</div>
+            <div className="font-data text-3xl font-semibold text-amber-400">{formatMoney(amount)}</div>
             {!refundOnly && !late && (
               <div className="text-xs text-indigo-200">
                 {q.policy.refundPercent} % del importe (el cargo por servicio no se devuelve)

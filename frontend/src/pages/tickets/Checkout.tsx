@@ -187,7 +187,7 @@ export function Checkout({
               const type = typeOf(p.typeId)
               return (
                 <div key={p.ticketId} className="grid gap-3 sm:grid-cols-[3rem_minmax(0,1fr)_14rem_11rem] sm:items-end">
-                  <span className="flex size-11 items-center justify-center rounded-md bg-primary-soft font-data text-lg font-bold text-primary-soft-fg">
+                  <span className="flex size-11 items-center justify-center rounded-md bg-primary-soft font-data text-lg font-semibold text-primary-soft-fg">
                     {p.seat}
                   </span>
                   <Input
@@ -408,17 +408,17 @@ export function Checkout({
             <div className="grid gap-3 rounded-xl bg-band p-4 text-white sm:grid-cols-3">
               <div>
                 <div className="text-xs text-indigo-200">Total</div>
-                <div className="font-data text-2xl font-bold">{formatMoney(order.total)}</div>
+                <div className="font-data text-2xl font-semibold">{formatMoney(order.total)}</div>
               </div>
               <div>
                 <div className="text-xs text-indigo-200">{diff > 0 ? 'Falta' : diff < 0 ? 'Sobra' : 'Pagos'}</div>
-                <div className={cn('font-data text-2xl font-bold', diff !== 0 && 'text-red-300')}>
+                <div className={cn('font-data text-2xl font-semibold', diff !== 0 && 'text-red-300')}>
                   {diff === 0 ? 'Cuadran' : formatMoney(Math.abs(diff) / 100)}
                 </div>
               </div>
               <div>
                 <div className="text-xs text-indigo-200">Cambio</div>
-                <div className="font-data text-3xl font-bold text-amber-400">{formatMoney(change / 100)}</div>
+                <div className="font-data text-3xl font-semibold text-amber-400">{formatMoney(change / 100)}</div>
               </div>
             </div>
             {diff < 0 && (

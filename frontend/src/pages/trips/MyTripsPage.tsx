@@ -99,12 +99,12 @@ function MyTripsPage() {
                   </div>
                   <div className="flex items-center gap-4 font-data">
                     <div>
-                      <div className="text-2xl font-bold">{times.departure}</div>
+                      <div className="text-2xl font-semibold">{times.departure}</div>
                       <div className="text-xs text-fg-muted">{t.route.originTerminal.code}</div>
                     </div>
                     <ArrowRight className="size-4 text-fg-subtle" />
                     <div>
-                      <div className="text-2xl font-bold">
+                      <div className="text-2xl font-semibold">
                         {times.arrival}
                         {times.dayOffset > 0 && <span className="text-sm"> (+{times.dayOffset})</span>}
                       </div>

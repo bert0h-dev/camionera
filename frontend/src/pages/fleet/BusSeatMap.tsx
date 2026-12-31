@@ -56,9 +56,7 @@ export function BusSeatMap<S extends BusSeat>({
       )}
       <div className="overflow-x-auto">
         <div className="mx-auto w-fit rounded-2xl border-2 border-border-strong bg-surface p-3">
-          <div className="mb-2 text-center text-[10px] font-semibold tracking-widest text-fg-subtle uppercase">
-            Frente
-          </div>
+          <div className="mb-2 text-center text-[10px] font-semibold text-fg-subtle">Frente</div>
           <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${floor.cols}, auto)` }}>
             {Array.from({ length: floor.rows }, (_, r) =>
               Array.from({ length: floor.cols }, (_, c) => {

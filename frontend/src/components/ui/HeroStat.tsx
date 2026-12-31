@@ -6,13 +6,13 @@ import { Sparkline } from './Sparkline'
 
 export type HeroStatTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info'
 
-// Borde superior: solo los tonos que piden atención lo llevan
+// Franja superior: solo los tonos que piden atención la llevan. Va superpuesta para no mover el texto
 const BORDER: Record<HeroStatTone, string> = {
   neutral: '',
   primary: '',
-  success: 'border-t-4 border-t-emerald-500',
-  warning: 'border-t-4 border-t-amber-500',
-  danger: 'border-t-4 border-t-red-500',
+  success: 'bg-emerald-500',
+  warning: 'bg-amber-500',
+  danger: 'bg-red-500',
   info: '',
 }
 
@@ -52,11 +52,11 @@ export function HeroStat({ label, value, hint, tone = 'neutral', trend, badge, t
   const body = (
     <div
       className={cn(
-        'h-full rounded-2xl bg-surface p-5 shadow-[0_12px_28px_-14px_rgb(30_27_75/0.45)] ring-1 ring-border transition-shadow dark:shadow-black/40',
-        BORDER[tone],
+        'relative h-full overflow-hidden rounded-2xl bg-surface p-5 shadow-[0_12px_28px_-14px_rgb(30_27_75/0.45)] ring-1 ring-border transition-shadow dark:shadow-black/40',
         to && 'hover:shadow-[0_16px_36px_-14px_rgb(30_27_75/0.55)] hover:ring-border-strong',
       )}
     >
+      {BORDER[tone] && <span aria-hidden className={cn('absolute inset-x-0 top-0 h-1', BORDER[tone])} />}
       <div className="flex items-center justify-between gap-2 text-sm text-fg-muted">
         <span>{label}</span>
         {badge}
@@ -65,7 +65,7 @@ export function HeroStat({ label, value, hint, tone = 'neutral', trend, badge, t
         {loading ? (
           <Skeleton className="h-9 w-20" />
         ) : (
-          <span className={cn('font-data text-3xl leading-none font-bold', VALUE[tone])}>{value}</span>
+          <span className={cn('font-data text-3xl leading-none font-semibold', VALUE[tone])}>{value}</span>
         )}
         {trend && trend.length > 1 && !loading && <Sparkline values={trend} className={cn('h-9 w-24', LINE[tone])} />}
       </div>

@@ -139,7 +139,7 @@ export function SalesReportTab({ query }: { query: ReturnType<typeof useSalesRep
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por vendedor</h2>
+        <h2 className="text-sm font-semibold text-fg">Por vendedor</h2>
         <Table columns={sellerCols} rows={data.bySeller} rowKey={(s) => s.sellerId ?? 'online'} />
         <p className="text-xs text-fg-muted">
           Los reembolsos se cuentan a quien los hizo, como en su caja. La comisión es estimada con el porcentaje
@@ -148,7 +148,7 @@ export function SalesReportTab({ query }: { query: ReturnType<typeof useSalesRep
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por ruta</h2>
+        <h2 className="text-sm font-semibold text-fg">Por ruta</h2>
         <Table columns={routeCols} rows={data.byRoute} rowKey={(r) => r.routeId} />
       </div>
 
@@ -201,11 +201,11 @@ export function SalesReportTab({ query }: { query: ReturnType<typeof useSalesRep
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por tipo de pasajero</h2>
+          <h2 className="text-sm font-semibold text-fg">Por tipo de pasajero</h2>
           <Table columns={typeCols} rows={data.byPassengerType} rowKey={(t) => t.type} />
         </div>
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por promoción</h2>
+          <h2 className="text-sm font-semibold text-fg">Por promoción</h2>
           <Table
             columns={promoCols}
             rows={data.byPromotion}

@@ -41,10 +41,7 @@ function statusClass(d: BoardDeparture) {
 }
 
 function BoardRows({ rows, dark }: { rows: BoardDeparture[]; dark: boolean }) {
-  const head = cn(
-    'px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase',
-    dark ? 'text-slate-400' : 'text-fg-muted',
-  )
+  const head = cn('px-4 py-3 text-left text-xs font-semibold', dark ? 'text-slate-400' : 'text-fg-muted')
   return (
     <table className="w-full">
       <thead>
@@ -66,7 +63,7 @@ function BoardRows({ rows, dark }: { rows: BoardDeparture[]; dark: boolean }) {
               (d.departed || d.status === 'cancelled') && 'opacity-60',
             )}
           >
-            <td className={cn('px-4 py-3 font-data font-bold', dark ? 'text-4xl text-amber-300' : 'text-3xl')}>
+            <td className={cn('px-4 py-3 font-data font-semibold', dark ? 'text-4xl text-amber-300' : 'text-3xl')}>
               {d.time}
             </td>
             <td className="px-4 py-3">
@@ -80,7 +77,7 @@ function BoardRows({ rows, dark }: { rows: BoardDeparture[]; dark: boolean }) {
               {d.platform ? (
                 <span
                   className={cn(
-                    'inline-flex min-w-14 justify-center rounded-lg px-3 py-1 font-data font-bold',
+                    'inline-flex min-w-14 justify-center rounded-lg px-3 py-1 font-data font-semibold',
                     dark ? 'bg-amber-400 text-4xl text-slate-950' : 'bg-primary text-3xl text-primary-fg',
                   )}
                 >
@@ -215,7 +212,7 @@ function DeparturesBoardPage() {
         {fullscreen && (
           <div className="mb-6 flex items-center justify-between text-white">
             <div>
-              <div className="text-sm tracking-widest text-slate-400 uppercase">Salidas</div>
+              <div className="text-sm text-slate-400">Salidas</div>
               <div className="text-4xl font-semibold">{data?.terminal?.name}</div>
             </div>
             <div className="flex items-center gap-4">

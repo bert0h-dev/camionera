@@ -80,7 +80,7 @@ export function OrderDetailModal({ orderId, onClose }: { orderId: string; onClos
               </span>
               {o.contactEmail && <span>{o.contactEmail}</span>}
               {o.contactPhone && <span>{o.contactPhone}</span>}
-              <span className="ml-auto font-data text-lg font-bold text-fg">{formatMoney(o.total)}</span>
+              <span className="ml-auto font-data text-lg font-semibold text-fg">{formatMoney(o.total)}</span>
             </div>
             {o.notes && <p className="text-sm text-fg-muted">{o.notes}</p>}
 
@@ -97,7 +97,7 @@ export function OrderDetailModal({ orderId, onClose }: { orderId: string; onClos
                         onChange={() => toggle(t.id)}
                       />
                     )}
-                    <span className="flex size-10 items-center justify-center rounded-md bg-primary-soft font-data text-lg font-bold text-primary-soft-fg">
+                    <span className="flex size-10 items-center justify-center rounded-md bg-primary-soft font-data text-lg font-semibold text-primary-soft-fg">
                       {t.seatNumber}
                     </span>
                     <div className="min-w-48 flex-1">

@@ -3,7 +3,7 @@
 **Motivo:** con cada módulo, Inicio se llenaba de paneles sueltos (documentos del personal, documentos de unidades, preventivos…) y se volvía difícil de leer. Se reorganizó en lugar de hacerlo totalmente configurable; encima va una personalización ligera.
 
 ## Estructura
-1. **Banda**: 4 cifras como máximo, según el rol.
+1. **Banda**: la fecha de hoy como título, lo más urgente del día debajo y 4 cifras como máximo, según el rol. Las cifras no llevan minigráficas (la tendencia está en la pestaña Personal).
    - Admin, coordinación y supervisión: en turno ahora, asistencia de hoy, unidades disponibles y pendientes.
    - RR. HH.: en turno, asistencia, sin registrar entrada y pendientes.
    - Mecánico: órdenes en proceso y programadas.

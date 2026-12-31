@@ -177,7 +177,7 @@ export function CancellationReportTab({ query }: { query: ReturnType<typeof useC
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">Por ruta</h2>
+        <h2 className="text-sm font-semibold text-fg">Por ruta</h2>
         <Table columns={routeCols} rows={data.byRoute} rowKey={(r) => r.routeId} />
         <p className="text-xs text-fg-muted">
           Ingreso de no presentados: lo cobrado por asientos que viajaron vacíos (no se reembolsa).
@@ -186,9 +186,7 @@ export function CancellationReportTab({ query }: { query: ReturnType<typeof useC
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">
-            Horarios con más no presentados
-          </h2>
+          <h2 className="text-sm font-semibold text-fg">Horarios con más no presentados</h2>
           <Table columns={scheduleCols} rows={data.bySchedule} rowKey={(s) => s.scheduleId} />
         </div>
         <Card>
@@ -212,9 +210,7 @@ export function CancellationReportTab({ query }: { query: ReturnType<typeof useC
       </div>
 
       <div className="space-y-2">
-        <h2 className="text-sm font-semibold tracking-wide text-fg-subtle uppercase">
-          Recorridos cancelados por la empresa
-        </h2>
+        <h2 className="text-sm font-semibold text-fg">Recorridos cancelados por la empresa</h2>
         <Table
           columns={tripCols}
           rows={data.companyTrips}

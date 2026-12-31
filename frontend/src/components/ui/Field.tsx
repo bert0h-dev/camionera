@@ -27,7 +27,7 @@ function FieldWrapper({ label, error, hint, required, children }: FieldProps & {
   return (
     <label className="block space-y-1.5">
       {label && (
-        <span className="text-sm font-medium text-fg">
+        <span className="block text-sm font-medium text-fg">
           {label}
           {required && <span className="ml-0.5 text-red-500">*</span>}
         </span>

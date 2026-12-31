@@ -132,7 +132,7 @@ function CustomerModal({ id, onClose }: { id: string; onClose: () => void }) {
             ).map(([label, value]) => (
               <div key={label}>
                 <dt className="text-xs text-indigo-200">{label}</dt>
-                <dd className="font-data text-xl font-bold text-amber-400">{value}</dd>
+                <dd className="font-data text-xl font-semibold text-amber-400">{value}</dd>
               </div>
             ))}
           </dl>

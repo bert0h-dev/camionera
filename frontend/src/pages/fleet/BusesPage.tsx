@@ -179,7 +179,7 @@ function BusesPage() {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-48">
           <Select
             value={status}
             onChange={(e) => {
@@ -195,7 +195,7 @@ function BusesPage() {
             ))}
           </Select>
         </div>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-52">
           <Select
             value={terminalId}
             onChange={(e) => {

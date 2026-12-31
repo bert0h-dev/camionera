@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { CalendarPlus, Plus, Search, TramFront } from 'lucide-react'
+import { ArrowLeft, CalendarPlus, Plus, Search, TramFront } from 'lucide-react'
 import { api } from '../../lib/api'
-import { addDaysKey, dayLabel, formatMinutes, staffFullName, todayKey } from '../../lib/format'
+import { addDaysKey, dayLabel, formatDate, formatMinutes, staffFullName, todayKey } from '../../lib/format'
 import { TRIP_STATUS_LABELS, type Paginated, type TripListItem, type TripStatus } from '../../lib/types'
 import { Badge } from '../../components/ui/Badge'
 import { BandStepper } from '../../components/ui/BandStepper'
@@ -26,6 +26,8 @@ function TripsPage() {
   const [params, setParams] = useSearchParams()
   // La fecha vive en la URL para volver al mismo día desde la ficha
   const date = params.get('fecha') ?? todayKey()
+  // Los que nadie cerró, de cualquier día (llega desde Pendientes)
+  const overdue = params.get('atrasados') === '1'
   const setDate = (d: string) => {
     setPage(1)
     setParams(d === todayKey() ? {} : { fecha: d }, { replace: true })
@@ -47,12 +49,13 @@ function TripsPage() {
   }, [searchInput])
 
   const { data, isLoading, isFetching } = useQuery({
-    queryKey: ['trips', 'list', { date, page, search, routeId, status, unassigned }],
+    queryKey: ['trips', 'list', { date, overdue, page, search, routeId, status, unassigned }],
     queryFn: async () =>
       (
         await api.get<Paginated<TripListItem>>('/trips', {
           params: {
-            date,
+            date: overdue ? undefined : date,
+            overdue: overdue || undefined,
             page,
             limit: 50,
             search: search || undefined,
@@ -77,6 +80,7 @@ function TripsPage() {
         const times = tripTimes(t)
         return (
           <div className="font-data">
+            {overdue && <div className="text-xs text-fg-muted">{dayLabel(t.tripDate.slice(0, 10))}</div>}
             <div className="text-base font-semibold">{times.departure}</div>
             <div className="text-xs text-fg-muted">
               llega {times.arrival}
@@ -156,23 +160,34 @@ function TripsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Recorridos"
-        description="Salidas del día generadas desde los horarios de ruta, con su unidad, conductor y estado"
+        title={overdue ? 'Recorridos sin cerrar' : 'Recorridos'}
+        description={
+          overdue
+            ? 'Con más de 24 h de atraso: abre cada uno para registrar su salida y llegada, o cancelarlo'
+            : 'Salidas del día generadas desde los horarios de ruta, con su unidad, conductor y estado'
+        }
         refreshing={isFetching && !isLoading}
         meta={
-          <BandStepper
-            label={isToday ? `${dayLabel(date)} · hoy` : dayLabel(date)}
-            onPrev={() => setDate(addDaysKey(date, -1))}
-            onNext={() => setDate(addDaysKey(date, 1))}
-            prevLabel="Día anterior"
-            nextLabel="Día siguiente"
-            todayLabel="Hoy"
-            onToday={() => setDate(todayKey())}
-            isToday={isToday}
-          />
+          overdue ? (
+            <Button variant="glass" size="sm" icon={ArrowLeft} onClick={() => setDate(todayKey())}>
+              Ver por día
+            </Button>
+          ) : (
+            <BandStepper
+              label={isToday ? `${dayLabel(date)} · hoy` : dayLabel(date)}
+              onPrev={() => setDate(addDaysKey(date, -1))}
+              onNext={() => setDate(addDaysKey(date, 1))}
+              prevLabel="Día anterior"
+              nextLabel="Día siguiente"
+              todayLabel="Hoy"
+              onToday={() => setDate(todayKey())}
+              isToday={isToday}
+            />
+          )
         }
         actions={
-          canManage && (
+          canManage &&
+          !overdue && (
             <>
               <Button variant="glass" icon={CalendarPlus} onClick={() => setDialog('generate')}>
                 Generar
@@ -184,33 +199,35 @@ function TripsPage() {
           )
         }
         stats={
-          <>
-            <HeroStat
-              label="Recorridos del día"
-              value={active}
-              tone="primary"
-              loading={summary.isLoading}
-              hint={s?.extras ? `${s.extras} extra` : 'según los horarios'}
-            />
-            <HeroStat
-              label="Sin asignar"
-              value={s?.unassigned ?? 0}
-              loading={summary.isLoading}
-              hint="sin unidad o conductor"
-            />
-            <HeroStat
-              label="En operación"
-              value={onRoad}
-              loading={summary.isLoading}
-              hint={`${s?.byStatus.completed ?? 0} terminados`}
-            />
-            <HeroStat
-              label="Cancelados"
-              value={s?.byStatus.cancelled ?? 0}
-              loading={summary.isLoading}
-              hint={s?.generatedUntil ? `generados hasta ${s.generatedUntil}` : 'aún no hay recorridos'}
-            />
-          </>
+          !overdue && (
+            <>
+              <HeroStat
+                label="Recorridos del día"
+                value={active}
+                tone="primary"
+                loading={summary.isLoading}
+                hint={s?.extras ? `${s.extras} extra` : 'según los horarios'}
+              />
+              <HeroStat
+                label="Sin asignar"
+                value={s?.unassigned ?? 0}
+                loading={summary.isLoading}
+                hint="sin unidad o conductor"
+              />
+              <HeroStat
+                label="En operación"
+                value={onRoad}
+                loading={summary.isLoading}
+                hint={`${s?.byStatus.completed ?? 0} terminados`}
+              />
+              <HeroStat
+                label="Cancelados"
+                value={s?.byStatus.cancelled ?? 0}
+                loading={summary.isLoading}
+                hint={s?.generatedUntil ? `generados hasta ${formatDate(s.generatedUntil)}` : 'aún no hay recorridos'}
+              />
+            </>
+          )
         }
       />
 
@@ -239,7 +256,7 @@ function TripsPage() {
             ))}
           </Select>
         </div>
-        <div className="w-full sm:w-40">
+        <div className="w-full sm:w-48">
           <Select
             value={status}
             onChange={(e) => {
@@ -278,13 +295,19 @@ function TripsPage() {
         refreshing={isFetching && !isLoading}
         rowClassName={(t) => t.status === 'cancelled' && 'opacity-60'}
         emptyIcon={TramFront}
-        emptyMessage={filtered ? 'Ningún recorrido coincide con los filtros' : 'No hay recorridos este día'}
-        emptyDescription={
+        emptyMessage={
           filtered
+            ? 'Ningún recorrido coincide con los filtros'
+            : overdue
+              ? 'No hay recorridos sin cerrar'
+              : 'No hay recorridos este día'
+        }
+        emptyDescription={
+          filtered || overdue
             ? undefined
             : canManage
-              ? 'Se generan solos cada noche desde los horarios; también puedes generarlos o crear un extra'
-              : 'Se generan solos cada noche desde los horarios de ruta'
+              ? 'Se generan solos cada día desde los horarios; también puedes generarlos o crear un extra'
+              : 'Se generan solos cada día desde los horarios de ruta'
         }
       />
       {data && <Pagination page={page} totalPages={data.meta.totalPages} total={data.meta.total} onChange={setPage} />}

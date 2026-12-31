@@ -38,9 +38,10 @@
   - 7.2 Ocupación por asiento-km, mapa de calor, horarios y trechos; ventas en SQL ✅ fusionada (PR #35).
   - 7.3 Cancelaciones, no presentados, reembolsos y cambios; motivos fijos al cancelar ✅
   - 7.4 Flota y personal (km, rendimiento, costo por km, puntualidad, vendedores, asistencia) ✅
-  - 7.5 Tablero ejecutivo en Inicio (cifras clave contra el periodo anterior y focos rojos) ✅ en la rama `feat/m7-tablero`.
-- **Andenes** (doc 19): ✅ en la rama `feat/andenes`. Andenes por terminal, andén habitual en horarios, andén por recorrido con choques (`trips.platform_boarding_minutes`), tablero de salidas a pantalla completa y Pendientes "Sin andén".
-- **Pulido visual**: en la rama `feat/unslop-pulido`. Login con tablero de salidas de ejemplo, índigo sólido en menú y banda, etiquetas sin mayúsculas espaciadas, más contraste en el texto tenue e Inicio con la fecha como título.
+  - 7.5 Tablero ejecutivo en Inicio (cifras clave contra el periodo anterior y focos rojos) ✅ fusionada (PR #38).
+- **Andenes** (doc 19): ✅ fusionado (PR #39). Andenes por terminal, andén habitual en horarios, andén por recorrido con choques (`trips.platform_boarding_minutes`), tablero de salidas a pantalla completa y Pendientes "Sin andén".
+- **Generación y pendientes**: en la rama `feat/generacion-y-pendientes`. Los recorridos se generan también al arrancar el backend (doc 16), aviso agrupado de recorridos sin cerrar (doc 13) y ajustes de filtros y celular.
+- **Pulido visual**: ✅ fusionado (PR #40). Login con tablero de salidas de ejemplo, índigo sólido en menú y banda, etiquetas sin mayúsculas espaciadas, más contraste en el texto tenue e Inicio con la fecha como título.
 - **Zona horaria de la central** configurable ✅ fusionada (PR #21): parámetro `company.timezone` en Configuración › Empresa.
 - **README** actualizado al estado actual (módulos 1–4, roles, tablas, variables y scripts).
 - **Inicio reorganizado** (doc 13): ✅ fusionado (PR #11).
@@ -65,7 +66,7 @@
   - `-- --platforms` agrega solo los andenes demo (`1`–`6` por terminal) y los pone en horarios y recorridos demo.
   - `-- --sales` agrega **ventas demo** para los reportes: recorridos de los últimos 60 días y los próximos 14 en las rutas demo, unos 30 mil boletos con pagos, cajas con corte, abordajes, no presentados, cancelaciones, cambios, reembolsos, promociones `DEMO…` y 80 clientes. Reemplaza las anteriores; `-- --sales --clean` solo las borra. Es determinista (misma semilla, mismos datos).
 - **Zonas horarias**: las ciudades que no son demo quedaron en `America/Mexico_City`; revisar las del noroeste o el sureste (p. ej. Mexicali → `America/Tijuana`).
-- Del contexto, resueltos en el M6: venta por tramos (con reutilización de asiento), carrito (`orders`) y tipo de pasajero. Los andenes de las terminales quedaron resueltos en la rama `feat/andenes` (doc 19).
+- Del contexto, resueltos en el M6: venta por tramos (con reutilización de asiento), carrito (`orders`) y tipo de pasajero. Los andenes de las terminales quedaron resueltos en el PR #39 (doc 19).
 
 ## Forma de trabajo acordada
 - **Lint**: el proyecto usa **oxlint** (`npm run lint`), no ESLint. Los avisos `no-misused-spread` de los servicios de flota son conocidos.

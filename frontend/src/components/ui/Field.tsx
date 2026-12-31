@@ -74,7 +74,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ref={ref}
           required={required}
           aria-invalid={!!error}
-          className={cn(CONTROL, 'h-9 appearance-none pr-9', error && ERROR, className)}
+          className={cn(CONTROL, 'h-9 appearance-none truncate pr-9', error && ERROR, className)}
           {...props}
         >
           {children}

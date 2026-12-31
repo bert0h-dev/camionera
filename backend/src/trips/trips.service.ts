@@ -3,12 +3,13 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  type OnApplicationBootstrap,
 } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { AuditService } from '../audit/audit.service.js';
 import type { AuthUser } from '../auth/auth.types.js';
 import { paginate } from '../common/dto/pagination.dto.js';
-import { businessHour, dateKey, toDate, today } from '../common/dates.js';
+import { dateKey, toDate, today } from '../common/dates.js';
 import { Prisma } from '../generated/prisma/client.js';
 import {
   ActionType,
@@ -24,6 +25,7 @@ import {
   GenerateTripsDto,
   QueryTripsDto,
 } from './dto/trip.dto.js';
+import { overdueCutoff, overdueWhere } from './overdue.js';
 import {
   addDayKey,
   plannedTrips,
@@ -93,18 +95,26 @@ export interface GenerateResult {
 }
 
 /**
- * Recorridos: un horario de ruta en una fecha. Se generan solos cada noche para los próximos
+ * Recorridos: un horario de ruta en una fecha. Se generan solos cada día para los próximos
  * días (`trips.generation_days_ahead`) y se resincronizan al cambiar horarios o rutas.
  */
 @Injectable()
-export class TripsService {
+export class TripsService implements OnApplicationBootstrap {
   private readonly logger = new Logger(TripsService.name);
+  /** Último rango que la generación automática dejó cubierto */
+  private generatedRange: string | null = null;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly settings: SettingsService,
   ) {}
+
+  /** Al arrancar se pone al día, por si el servidor estuvo apagado. No detiene el arranque. */
+  onApplicationBootstrap() {
+    // Las pruebas e2e levantan la app completa contra la BD compartida
+    if (process.env.NODE_ENV !== 'test') void this.generateIfDue();
+  }
 
   // ---------- Generación ----------
 
@@ -294,17 +304,19 @@ export class TripsService {
   }
 
   /**
-   * Corre cada hora y genera a la 01:00 locales; así respeta la zona configurada sin
-   * reprogramar el cron.
+   * Corre cada hora y genera solo si el rango cambió desde la última vez: al empezar el día en
+   * la central, al arrancar o al cambiar los días de anticipación. Si falla, reintenta a la hora.
    */
   @Cron('15 * * * *', { name: 'trips-generate' })
   async generateIfDue() {
-    if (businessHour() !== 1) return;
     try {
       const { from, to } = await this.horizon();
+      const range = `${from}…${to}`;
+      if (range === this.generatedRange) return;
       const r = await this.generate(from, to);
+      this.generatedRange = range;
       this.logger.log(
-        `Recorridos ${from}…${to}: ${r.created} nuevos, ${r.removed} quitados, ${r.stale} por revisar`,
+        `Recorridos ${range}: ${r.created} nuevos, ${r.removed} quitados, ${r.stale} por revisar`,
       );
     } catch (err) {
       this.logger.error(
@@ -414,11 +426,13 @@ export class TripsService {
       mode: Prisma.QueryMode.insensitive,
     });
     const where: Prisma.TripWhereInput = {
-      tripDate: toDate(date),
+      // Los atrasados son de cualquier día
+      tripDate: q.overdue ? undefined : toDate(date),
       routeId: q.routeId,
       status: q.status,
       AND: [
         ...(q.unassigned ? [unassignedWhere] : []),
+        ...(q.overdue ? [overdueWhere(overdueCutoff())] : []),
         ...terms.map((t) => ({
           OR: [
             { tripNumber: contains(t) },

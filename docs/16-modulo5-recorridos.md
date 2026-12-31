@@ -33,7 +33,7 @@ Decisiones:
   - Quita los **programados sin asignar** que ya no corresponden (horario desactivado, hora o duración cambiada, ruta inactiva) y los vuelve a crear con los datos nuevos.
   - Los asignados que ya no coinciden no se tocan: se cuentan como `stale` y aparecen en Pendientes (5.2).
   - Un cancelado ocupa su lugar: esa salida no se vuelve a generar.
-- **Automática**: cron cada hora que actúa a la 01:00 de la central; genera de hoy a hoy + `trips.generation_days_ahead` − 1 (14 por defecto, en Parámetros › Recorridos).
+- **Automática**: genera de hoy a hoy + `trips.generation_days_ahead` − 1 (14 por defecto, en Parámetros › Recorridos). Corre al arrancar el backend y luego cada hora, pero solo actúa si ese rango cambió desde la última vez (día nuevo o parámetro cambiado); si falla, reintenta a la hora siguiente. Así se pone al día aunque el servidor haya estado apagado. En las pruebas e2e no corre al arrancar.
 - **Al cambiar Rutas**: crear, editar o borrar un horario, o cambiar la duración, la terminal de origen o la activación de una ruta, resincroniza esa ruta dentro del horizonte. `RoutesModule` importa `TripsModule` (no al revés).
 - **Borrar un horario**: primero se borran sus recorridos futuros sin asignar; si le quedan otros (asignados, cancelados o pasados), no se puede borrar y hay que desactivarlo.
 - **Manual**: botón Generar (hasta 62 días a la vez, opcionalmente una ruta).
@@ -110,7 +110,7 @@ Decisiones:
 | DELETE | `/trips/:id` (solo extras sin asignar) | coordinator |
 
 ## Pantallas
-- **Operación › Recorridos** (`/recorridos`): banda con selector de día (`?fecha=`), cifras (del día, sin asignar, en operación, cancelados), filtros por ruta, estado y "solo sin asignar". La salida se muestra en hora del origen y la llegada en hora del destino (`+1` si cae otro día).
+- **Operación › Recorridos** (`/recorridos`): banda con selector de día (`?fecha=`), cifras (del día, sin asignar, en operación, cancelados), filtros por ruta, estado y "solo sin asignar". Con `?atrasados=1` (desde Pendientes) lista los de cualquier día con más de 24 h de atraso sin cerrar (`GET /trips?overdue=true`, regla en `trips/overdue.ts`). La salida se muestra en hora del origen y la llegada en hora del destino (`+1` si cae otro día).
 - **Ficha** (`/recorridos/:id`): horas locales, unidad y conductor, horario de origen, alta (sistema o usuario) e historial de estados. Botón **Asignar / Cambiar asignación**: un modal con unidad, conductor y cobrador. Las opciones no aptas salen deshabilitadas con su motivo; debajo de cada selección se ven sus avisos.
 - Botones de estado en la banda de la ficha: abrir abordaje, registrar salida y llegada, marcar retraso y cancelar. Los que piden datos abren un diálogo. La ficha muestra la salida real (con los minutos de retraso), la llegada real y los km recorridos.
 - **Operación › Mis recorridos** (`/mis-recorridos`, conductor y cobrador): tarjetas del día con horas, unidad y los botones de estado (solo el conductor). Se refresca cada minuto.

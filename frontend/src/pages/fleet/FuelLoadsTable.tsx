@@ -143,7 +143,9 @@ export function FuelLoadsTable({
   })
 
   const canEdit = (l: FuelLoad) =>
-    l.status === 'pending' ? canManage || l.recordedBy === user?.id : l.status === 'confirmed' && canManage && !!l.isLastConfirmed
+    l.status === 'pending'
+      ? canManage || l.recordedBy === user?.id
+      : l.status === 'confirmed' && canManage && !!l.isLastConfirmed
 
   const columns: Column<FuelLoad>[] = [
     {
@@ -257,7 +259,7 @@ export function FuelLoadsTable({
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-48">
           <Select
             value={status}
             onChange={(e) => {
@@ -274,7 +276,7 @@ export function FuelLoadsTable({
           </Select>
         </div>
         {!busId && canRead && (
-          <div className="w-full sm:w-48">
+          <div className="w-full sm:w-52">
             <Select
               value={terminalId}
               onChange={(e) => {

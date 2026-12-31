@@ -20,6 +20,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SettingsService } from '../settings/settings.service.js';
 import { ChangeTripStatusDto, MineQueryDto } from './dto/trip.dto.js';
+import { overdueCutoff, overdueWhere } from './overdue.js';
 import { DRIVER_TRANSITIONS, transitionError } from './status-rules.js';
 import { TRIP_STATUS_LABELS } from './trip-rules.js';
 import { listInclude } from './trips.service.js';
@@ -320,12 +321,13 @@ export class TripStatusService {
 
   // ---------- Pendientes ----------
 
-  /** Debieron salir hace más de 15 min y siguen programados o abordando. */
+  /** Debieron salir hace entre 15 min y 24 h y siguen programados o abordando. */
   lateDepartures() {
     return this.prisma.trip.findMany({
       where: {
         status: { in: [TripStatus.scheduled, TripStatus.boarding] },
         departureAt: {
+          gte: overdueCutoff(),
           lt: new Date(Date.now() - LATE_DEPARTURE_MIN * 60_000),
         },
       },
@@ -334,17 +336,31 @@ export class TripStatusService {
     });
   }
 
-  /** Ya salieron, debieron llegar hace más de una hora y nadie los ha terminado. */
+  /** Ya salieron, debieron llegar hace entre 1 y 24 h y nadie los ha terminado. */
   openArrivals() {
     return this.prisma.trip.findMany({
       where: {
         status: { in: [TripStatus.in_transit, TripStatus.delayed] },
         actualDepartureAt: { not: null },
-        arrivalAt: { lt: new Date(Date.now() - LATE_ARRIVAL_MIN * 60_000) },
+        arrivalAt: {
+          gte: overdueCutoff(),
+          lt: new Date(Date.now() - LATE_ARRIVAL_MIN * 60_000),
+        },
       },
       select: lateSelect,
       orderBy: { arrivalAt: 'asc' },
     });
+  }
+
+  /** Los de más de 24 h de atraso, resumidos: cuántos y de qué días. */
+  async overdue() {
+    const r = await this.prisma.trip.aggregate({
+      where: overdueWhere(overdueCutoff()),
+      _count: true,
+      _min: { tripDate: true },
+      _max: { tripDate: true },
+    });
+    return { count: r._count, from: r._min.tripDate, to: r._max.tripDate };
   }
 }
 

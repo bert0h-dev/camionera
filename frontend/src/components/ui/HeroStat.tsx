@@ -52,22 +52,31 @@ export function HeroStat({ label, value, hint, tone = 'neutral', trend, badge, t
   const body = (
     <div
       className={cn(
-        'relative h-full overflow-hidden rounded-2xl bg-surface p-5 shadow-[0_12px_28px_-14px_rgb(30_27_75/0.45)] ring-1 ring-border transition-shadow dark:shadow-black/40',
+        'relative h-full overflow-hidden rounded-2xl bg-surface p-4 sm:p-5 shadow-[0_12px_28px_-14px_rgb(30_27_75/0.45)] ring-1 ring-border transition-shadow dark:shadow-black/40',
         to && 'hover:shadow-[0_16px_36px_-14px_rgb(30_27_75/0.55)] hover:ring-border-strong',
       )}
     >
       {BORDER[tone] && <span aria-hidden className={cn('absolute inset-x-0 top-0 h-1', BORDER[tone])} />}
       <div className="flex items-center justify-between gap-2 text-sm text-fg-muted">
         <span>{label}</span>
-        {badge}
+        {badge && <span className="shrink-0 whitespace-nowrap">{badge}</span>}
       </div>
       <div className="mt-1.5 flex items-end justify-between gap-3">
         {loading ? (
           <Skeleton className="h-9 w-20" />
         ) : (
-          <span className={cn('font-data text-3xl leading-none font-semibold', VALUE[tone])}>{value}</span>
+          <span
+            className={cn(
+              'min-w-0 font-data text-lg leading-tight font-semibold [overflow-wrap:anywhere] sm:text-3xl sm:leading-none',
+              VALUE[tone],
+            )}
+          >
+            {value}
+          </span>
         )}
-        {trend && trend.length > 1 && !loading && <Sparkline values={trend} className={cn('h-9 w-24', LINE[tone])} />}
+        {trend && trend.length > 1 && !loading && (
+          <Sparkline values={trend} className={cn('hidden h-9 w-24 sm:block', LINE[tone])} />
+        )}
       </div>
       {hint && !loading && <div className="mt-2 text-xs text-fg-muted">{hint}</div>}
     </div>

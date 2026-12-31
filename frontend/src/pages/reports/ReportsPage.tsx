@@ -182,7 +182,7 @@ function ReportsPage() {
           </div>
         )}
         {!isVendor && tab === 'sales' && (
-          <div className="w-full sm:w-48">
+          <div className="w-full sm:w-52">
             <Select aria-label="Vendedor" value={f.sellerId} onChange={(e) => set({ vendedor: e.target.value })}>
               <option value="">Todos los vendedores</option>
               {sales.data?.bySeller

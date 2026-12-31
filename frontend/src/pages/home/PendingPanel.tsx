@@ -72,7 +72,9 @@ function badgeLabel(i: PendingItem) {
       ? 'Sin asignar'
       : i.id.startsWith('trip-unfit')
         ? 'Unidad no apta'
-        : 'Revisar'
+        : i.id === 'trip-overdue'
+          ? 'Sin cerrar'
+          : 'Revisar'
   if (i.area === 'fuel') return i.id.startsWith('fuel-low') ? 'Rendimiento bajo' : 'Por confirmar'
   if (i.area === 'cash') return i.id.startsWith('cash-open') ? 'Sin corte' : 'Diferencia'
   if (i.area === 'sale') return 'Por reembolsar'

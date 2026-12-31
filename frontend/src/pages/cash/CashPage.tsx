@@ -254,7 +254,7 @@ function CashList({ userId, onOpen }: { userId?: string; onOpen: (id: string) =>
   return (
     <div className="space-y-4">
       <FilterBar>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-52">
           <Select aria-label="Estado" value={status} onChange={(e) => (setStatus(e.target.value), setPage(1))}>
             <option value="">Abiertas y cerradas</option>
             <option value="open">Abiertas</option>

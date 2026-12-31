@@ -161,7 +161,7 @@ export function IncidentsTable({ busId }: { busId?: string }) {
             ))}
           </Select>
         </div>
-        <div className="w-full sm:w-48">
+        <div className="w-full sm:w-52">
           <Select
             value={categoryId}
             onChange={(e) => {

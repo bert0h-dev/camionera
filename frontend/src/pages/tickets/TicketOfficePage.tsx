@@ -389,7 +389,7 @@ function TicketOfficePage() {
         <>
           <Card>
             <CardBody>
-              <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr_auto] sm:items-end">
                 <Select label="Origen" value={origin} onChange={(e) => update({ origen: e.target.value })}>
                   {cityOptions}
                 </Select>
@@ -404,14 +404,16 @@ function TicketOfficePage() {
                 <Select label="Destino" value={destination} onChange={(e) => update({ destino: e.target.value })}>
                   {cityOptions}
                 </Select>
-                <div className="flex items-end gap-2">
-                  <Input
-                    label="Fecha"
-                    type="date"
-                    min={today}
-                    value={date}
-                    onChange={(e) => e.target.value && update({ fecha: e.target.value })}
-                  />
+                <div className="flex flex-wrap items-end gap-2 sm:flex-nowrap">
+                  <div className="w-full sm:w-auto">
+                    <Input
+                      label="Fecha"
+                      type="date"
+                      min={today}
+                      value={date}
+                      onChange={(e) => e.target.value && update({ fecha: e.target.value })}
+                    />
+                  </div>
                   <Button variant={date === today ? 'primary' : 'secondary'} onClick={() => update({ fecha: today })}>
                     Hoy
                   </Button>

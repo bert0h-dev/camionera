@@ -70,7 +70,7 @@ export function PageHeader({
       {stats && (
         <div
           className={cn(
-            '-mt-14 grid gap-4 sm:grid-cols-2',
+            '-mt-14 grid grid-cols-2 gap-3 sm:gap-4',
             statsColumns === 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'xl:grid-cols-4',
           )}
         >

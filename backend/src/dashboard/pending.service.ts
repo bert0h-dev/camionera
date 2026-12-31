@@ -80,6 +80,12 @@ const departure = (
   return `${w.date.slice(8)}/${w.date.slice(5, 7)} ${w.time}`;
 };
 
+/** '30/10' de una columna de fecha */
+const dayMonth = (d: Date) => {
+  const k = dateKey(d);
+  return `${k.slice(8)}/${k.slice(5, 7)}`;
+};
+
 const staffName = (s: {
   firstName: string;
   lastName: string;
@@ -139,6 +145,7 @@ export class PendingService {
       stale,
       lateDepartures,
       openArrivals,
+      overdueTrips,
       openCash,
       cashDiffs,
       refundsDue,
@@ -159,6 +166,7 @@ export class PendingService {
       routes ? this.trips.staleTrips() : null,
       fleet ? this.tripStatus.lateDepartures() : null,
       fleet ? this.tripStatus.openArrivals() : null,
+      fleet ? this.tripStatus.overdue() : null,
       cashSupervisor ? this.cash.openTooLong() : null,
       cashSupervisor ? this.cash.recentDifferences() : null,
       sales ? this.tickets.refundsDue() : null,
@@ -359,6 +367,24 @@ export class PendingService {
         daysLeft: null,
         link: `/recorridos/${t.id}`,
       })),
+      // Un solo aviso para los muy atrasados: uno por uno taparían lo demás
+      ...(overdueTrips?.count && overdueTrips.from && overdueTrips.to
+        ? [
+            {
+              id: 'trip-overdue',
+              area: 'trip' as const,
+              severity: 'overdue' as const,
+              title:
+                overdueTrips.count === 1
+                  ? '1 recorrido sin cerrar'
+                  : `${overdueTrips.count} recorridos sin cerrar`,
+              detail: `Más de 24 h de atraso · del ${dayMonth(overdueTrips.from)} al ${dayMonth(overdueTrips.to)} · registra su salida y llegada, o cancélalos`,
+              date: null,
+              daysLeft: daysBetween(today(), overdueTrips.from),
+              link: '/recorridos?atrasados=1',
+            },
+          ]
+        : []),
       ...(openCash ?? []).map((c) => ({
         id: `cash-open-${c.id}`,
         area: 'cash' as const,

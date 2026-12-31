@@ -48,6 +48,15 @@ export class QueryTripsDto extends PaginationQueryDto {
   @Transform(bool)
   @IsBoolean()
   unassigned?: boolean;
+
+  @ApiPropertyOptional({
+    description:
+      'Los que nadie cerró con más de 24 h de atraso, de cualquier día (ignora date)',
+  })
+  @IsOptional()
+  @Transform(bool)
+  @IsBoolean()
+  overdue?: boolean;
 }
 
 export class SummaryQueryDto {

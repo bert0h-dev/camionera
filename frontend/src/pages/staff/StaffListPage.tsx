@@ -210,7 +210,7 @@ function StaffListPage() {
             ))}
           </Select>
         </div>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-48">
           <Select
             value={status}
             onChange={(e) => {

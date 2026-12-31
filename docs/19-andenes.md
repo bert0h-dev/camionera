@@ -2,7 +2,7 @@
 
 Cada terminal tiene sus **andenes** y cada recorrido sale de uno de su terminal de origen. El horario trae un **andén habitual** que heredan los recorridos al generarse; en cada recorrido se puede cambiar antes de que salga. Se ve en la taquilla, el boleto, el abordaje, el manifiesto y un **tablero de salidas** para pantallas de la central.
 
-Rama `feat/andenes`.
+Fusionado en el PR #39.
 
 ## Datos (migración `platforms`)
 - Tabla **`platforms`**: terminal, clave (`code`, hasta 10, p. ej. `1` o `A3`), nombre opcional y activo. Clave única por terminal. No se borran: se desactivan.

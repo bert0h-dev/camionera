@@ -151,7 +151,7 @@ function OrdersTab({ isMechanic }: { isMechanic: boolean }) {
             onChange={(e) => setSearchInput(e.target.value)}
           />
         </div>
-        <div className="w-full sm:w-44">
+        <div className="w-full sm:w-48">
           <Select
             value={status}
             onChange={(e) => {
@@ -167,7 +167,7 @@ function OrdersTab({ isMechanic }: { isMechanic: boolean }) {
             ))}
           </Select>
         </div>
-        <div className="w-full sm:w-40">
+        <div className="w-full sm:w-44">
           <Select
             value={type}
             onChange={(e) => {

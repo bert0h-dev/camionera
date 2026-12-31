@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Bus, ChartNoAxesCombined, SlidersHorizontal, TramFront, Users } from 'lucide-react'
 import { useAuth } from '../auth/useAuth'
@@ -96,6 +97,10 @@ function HomePage() {
   const shop = useMaintenanceSummary(isMechanic)
   const [areaChoice, setAreaChoice] = useState<Area | null>(readArea)
   const [customizing, setCustomizing] = useState(false)
+  // La cifra Pendientes abre la lista aunque la sección esté oculta en Personalizar
+  const [params] = useSearchParams()
+  const openPending = params.get('ver') === 'pendientes'
+  const pendingRef = useRef<HTMLDivElement>(null)
 
   // Secciones que existen para este usuario (según su rol y si está ligado a un empleado)
   const available: Section[] = [
@@ -109,6 +114,11 @@ function HomePage() {
   ]
   const hidden = new Set(prefs.data?.hiddenSections ?? [])
   const show = (s: Section) => available.includes(s) && !hidden.has(s)
+
+  const showPending = show('pending') || (openPending && available.includes('pending'))
+  useEffect(() => {
+    if (openPending && showPending) pendingRef.current?.scrollIntoView({ block: 'start' })
+  }, [openPending, showPending])
 
   const areaTabs: TabItem<Area>[] = [
     ...(show('executive') ? [{ key: 'executive' as const, label: 'Tablero', icon: ChartNoAxesCombined }] : []),
@@ -170,6 +180,7 @@ function HomePage() {
       value={pendingTotal}
       hint={`${urgent} vencido(s)`}
       tone={urgent ? 'danger' : pendingTotal ? 'warning' : 'success'}
+      to="/?ver=pendientes"
       loading={pending.isLoading}
     />
   )
@@ -240,7 +251,11 @@ function HomePage() {
         stats={stats.length > 0 && <>{stats}</>}
       />
 
-      {show('pending') && <PendingPanel />}
+      {showPending && (
+        <div ref={pendingRef} className="scroll-mt-20">
+          <PendingPanel />
+        </div>
+      )}
 
       {show('me') && data?.me && (
         <section className="space-y-3">
